@@ -19,6 +19,7 @@ class Example {
 - Named accounts (`Account`): team banks and shared accounts, for currencies where `supportsAccounts` is true.
 - `backend/CurrencyBackend`: plug in a money system.
 - `shop/ShopBridge`: plug in a shop or auction mod.
+- `shop/ShopRegistry`: read only view of the server's shops, their listings and live stock.
 - `event/*`: transactions, balance changes, currency switch, shop and auction events (game bus).
 
 Only currencies that come with a mod are currencies. Vanilla items count only after the server owner lists them and an admin confirms.
