@@ -105,6 +105,19 @@ public interface EconomyService {
         return account.isDefault() ? balance(account.owner(), account.currency()) : account.currency().zero();
     }
 
+    /** Dry run: can this account pay this much right now? Backends with overdraft may allow it. */
+    default Result canWithdraw(Account account, Money money) {
+        if (account.isDefault()) return canWithdraw(account.owner(), money);
+        return hasAccount(account) && balance(account).compareTo(money) >= 0
+                ? Result.allowed(money)
+                : Result.fail(Result.Reason.INSUFFICIENT_FUNDS, money);
+    }
+
+    /** Dry run: can this account receive this much right now? */
+    default Result canDeposit(Account account, Money money) {
+        return account.isDefault() ? canDeposit(account.owner(), money) : Result.allowed(money);
+    }
+
     default Result withdraw(Account account, Money money, Cause cause) {
         return account.isDefault() ? withdraw(account.owner(), money, cause)
                 : Result.fail(Result.Reason.NOT_SUPPORTED, money);
