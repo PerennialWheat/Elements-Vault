@@ -15,14 +15,25 @@ import java.util.UUID;
  * {@code owner} and {@code ownerName} are null for server shops. {@code positions} holds the
  * container blocks (both halves of a double chest) for player shops, or the linked blocks for
  * server shops. {@code created} is null when unknown (server shops).
+ * <p>
+ * {@code visible} controls whether the shop appears in searches and {@code hologram} whether its
+ * floating display is shown. Both default to true.
  */
 public record ShopInfo(String id, ShopSource source, @Nullable UUID owner, @Nullable String ownerName,
                        String name, ShopType type, boolean open, List<ShopPosition> positions,
-                       @Nullable ShopPosition vault, List<ShopOffer> offers, @Nullable Instant created) {
+                       @Nullable ShopPosition vault, List<ShopOffer> offers, @Nullable Instant created,
+                       boolean visible, boolean hologram) {
 
     public ShopInfo {
         positions = List.copyOf(positions);
         offers = List.copyOf(offers);
+    }
+
+    /** Backwards compatible constructor: visible and hologram default to true. */
+    public ShopInfo(String id, ShopSource source, @Nullable UUID owner, @Nullable String ownerName,
+                    String name, ShopType type, boolean open, List<ShopPosition> positions,
+                    @Nullable ShopPosition vault, List<ShopOffer> offers, @Nullable Instant created) {
+        this(id, source, owner, ownerName, name, type, open, positions, vault, offers, created, true, true);
     }
 
     /** True for a server shop (no owner). */

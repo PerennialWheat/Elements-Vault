@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,6 +23,13 @@ public interface ShopRegistry {
     /** Every server shop. */
     List<ShopInfo> serverShops();
 
+    /** Every player shop and server shop. */
+    default List<ShopInfo> all() {
+        List<ShopInfo> out = new ArrayList<>(playerShops());
+        out.addAll(serverShops());
+        return out;
+    }
+
     /** A player shop by its id. */
     Optional<ShopInfo> playerShop(String id);
 
@@ -30,6 +38,31 @@ public interface ShopRegistry {
 
     /** The player shop or server shop linked to this block, if any. */
     Optional<ShopInfo> at(ResourceKey<Level> dimension, BlockPos pos);
+
+    /** Shops with a block in this chunk. */
+    default List<ShopInfo> shopsInChunk(ResourceKey<Level> dimension, int chunkX, int chunkZ) {
+        int minX = chunkX << 4, minZ = chunkZ << 4;
+        return shopsInBox(dimension, minX, Integer.MIN_VALUE, minZ, minX + 15, Integer.MAX_VALUE, minZ + 15);
+    }
+
+    /** Shops with a block inside this box (corners inclusive). */
+    default List<ShopInfo> shopsInBox(ResourceKey<Level> dimension, int minX, int minY, int minZ,
+                                      int maxX, int maxY, int maxZ) {
+        List<ShopInfo> out = new ArrayList<>();
+        for (ShopInfo shop : all()) {
+            if (shop.positions().stream().anyMatch(p -> p.dimension().equals(dimension)
+                    && inBox(p.pos(), minX, minY, minZ, maxX, maxY, maxZ))) {
+                out.add(shop);
+            }
+        }
+        return out;
+    }
+
+    private static boolean inBox(BlockPos pos, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
+        return pos.getX() >= minX && pos.getX() <= maxX
+                && pos.getY() >= minY && pos.getY() <= maxY
+                && pos.getZ() >= minZ && pos.getZ() <= maxZ;
+    }
 
     /** Live stock for a shop. Empty when the shop is gone, or for a player shop whose chunk isn't loaded. */
     Optional<StockSnapshot> stock(ShopInfo shop);
