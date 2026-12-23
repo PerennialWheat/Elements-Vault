@@ -16,6 +16,10 @@ import java.util.UUID;
  * container blocks (both halves of a double chest) for player shops, or the linked blocks for
  * server shops. {@code created} is null when unknown (server shops).
  * <p>
+ * {@code type} is the shop's trading direction derived from its offers: BUY when only the buy side
+ * is offered, SELL when only the sell side is offered, BOTH when both are offered. It may fall back
+ * to the shop's creation mode when no offer side is listed.
+ * <p>
  * {@code visible} controls whether the shop appears in searches and {@code hologram} whether its
  * floating display is shown. Both default to true.
  */

@@ -16,7 +16,7 @@ import java.util.UUID;
  * @param tradeId           unique id for this trade attempt, for idempotency keys and receipts
  * @param source            who runs the shop
  * @param owner             the shop owner, or null for server shops
- * @param type              BUY when customers buy from the shop, SELL when customers sell to it
+ * @param type              per-trade direction: BUY when customers buy, SELL when customers sell (never BOTH)
  * @param positions         the shop's blocks
  * @param offerKey          the listing's key
  * @param item              one of the traded item
