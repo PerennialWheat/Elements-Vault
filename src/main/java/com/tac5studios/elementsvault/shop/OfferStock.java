@@ -18,8 +18,8 @@ public record OfferStock(String key, int inShop, int inVault, int available, int
         this(key, inShop, inVault, available, room, room);
     }
 
-    /** True when a server shop has no stock limit (stock limits off or the row is unlimited). */
+    /** True when either side of a server shop offer is unlimited (stock limits off or the row is unlimited). */
     public boolean unlimited() {
-        return available == Integer.MAX_VALUE;
+        return available == Integer.MAX_VALUE || room == Integer.MAX_VALUE;
     }
 }
