@@ -1,6 +1,7 @@
 package com.tac5studios.elementsvault;
 
 import com.tac5studios.elementsvault.shop.ShopRegistry;
+import com.tac5studios.elementsvault.shop.ShopSettings;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -125,6 +126,11 @@ public interface EconomyService {
 
     /** Read only view of the shops on this server. Empty when the provider has none or the API is turned off. */
     default Optional<ShopRegistry> shopRegistry() {
+        return Optional.empty();
+    }
+
+    /** Display settings for shops and players. Empty when the provider has none or the API is turned off. */
+    default Optional<ShopSettings> shopSettings() {
         return Optional.empty();
     }
 

@@ -1,6 +1,9 @@
 package com.tac5studios.elementsvault.shop;
 
 import com.tac5studios.elementsvault.Money;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -23,6 +26,34 @@ public record ShopOffer(String key, ItemStack item, @Nullable Money price, int p
     @Override
     public ItemStack item() {
         return item.copy();
+    }
+
+    /** The item's registry id, e.g. minecraft:diamond or create:andesite_alloy. Null for an unreadable item. */
+    @Nullable
+    public ResourceLocation itemId() {
+        return item.isEmpty() ? null : BuiltInRegistries.ITEM.getKey(item.getItem());
+    }
+
+    /** The item's display name. Empty for an unreadable item. */
+    public String itemName() {
+        return item.isEmpty() ? "" : item.getHoverName().getString();
+    }
+
+    /** True when the item is modded or carries components beyond a plain stack of the item. */
+    public boolean custom() {
+        if (item.isEmpty()) return false;
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item.getItem());
+        if (!"minecraft".equals(id.getNamespace())) return true;
+        return !ItemStack.isSameItemSameComponents(item, new ItemStack(item.getItem()));
+    }
+
+    /** The item's data components beyond the item's defaults (empty for a plain stack). */
+    public DataComponentPatch components() {
+        return item.isEmpty() ? DataComponentPatch.EMPTY : item.getComponentsPatch();
+    }
+
+    public int maxStackSize() {
+        return item.isEmpty() ? 0 : item.getMaxStackSize();
     }
 
     /** True when the listing has a currency and a price above zero. */
