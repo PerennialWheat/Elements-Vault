@@ -12,9 +12,10 @@ import java.util.UUID;
  * A shop as it's saved: who owns it, where it is, what it offers and whether it's open.
  * Live stock is read separately with {@link ShopRegistry#stock(ShopInfo)}.
  * <p>
- * {@code owner} and {@code ownerName} are null for server shops. {@code positions} holds the
- * container blocks (both halves of a double chest) for player shops, or the linked blocks for
- * server shops. {@code created} is null when unknown (server shops).
+ * {@code owner} and {@code ownerName} are null for server shops. For player shops {@code owner}
+ * is the owning account UUID: a player UUID or a synthetic firm/government account UUID.
+ * {@code positions} holds the container blocks (both halves of a double chest) for player shops,
+ * or the linked blocks for server shops. {@code created} is null when unknown (server shops).
  * <p>
  * {@code type} is the shop's trading direction derived from its offers: BUY when only the buy side
  * is offered, SELL when only the sell side is offered, BOTH when both are offered. It may fall back

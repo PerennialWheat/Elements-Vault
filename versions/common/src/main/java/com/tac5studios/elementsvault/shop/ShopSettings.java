@@ -23,4 +23,11 @@ public interface ShopSettings {
 
     /** Sets whether this player sees floating shop displays. */
     void setPreviewEnabled(UUID player, boolean visible);
+
+    /**
+     * Changes who owns a player shop. The owner may be any account UUID the economy can resolve,
+     * including a player, firm or government account; the caller decides who may make this change.
+     * Returns false when the shop isn't found.
+     */
+    boolean setOwner(ShopSource source, String shopId, UUID owner, String ownerName);
 }
