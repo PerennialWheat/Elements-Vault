@@ -147,6 +147,19 @@ public interface EconomyService {
         return Optional.empty();
     }
 
+    /** Whether shops may trade at a zero price (a free side). */
+    default boolean allowFreePrices() {
+        return false;
+    }
+
+    /**
+     * Whether two stacks count as the same item for shop trading and shorthand naming. Providers
+     * may ignore configured item components (e.g. repair cost) in this comparison.
+     */
+    default boolean sameItem(ItemStack one, ItemStack two) {
+        return ItemStack.isSameItemSameComponents(one, two);
+    }
+
     // ---------- converting ----------
 
     /** The same value in another currency, using the owner's rates. Empty when there is no rate. */

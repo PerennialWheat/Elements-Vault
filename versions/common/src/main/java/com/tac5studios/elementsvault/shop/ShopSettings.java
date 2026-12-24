@@ -1,5 +1,7 @@
 package com.tac5studios.elementsvault.shop;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.UUID;
 
 /**
@@ -30,4 +32,31 @@ public interface ShopSettings {
      * Returns false when the shop isn't found.
      */
     boolean setOwner(ShopSource source, String shopId, UUID owner, String ownerName);
+
+    /** Optional external storage for per-player preview preferences. */
+    interface PreviewPreferenceStore {
+        /** The player's stored preference, or null when unset. */
+        @Nullable
+        Boolean get(UUID player);
+
+        /** Persists the player's preference. */
+        void set(UUID player, boolean visible);
+    }
+
+    /**
+     * Replaces the built-in preview preference storage with an external store (e.g. another mod's
+     * database), or restores the built-in storage when null.
+     */
+    default void setPreviewPreferenceStore(@Nullable PreviewPreferenceStore store) {}
+
+    /**
+     * Overrides the floating display item scale and the default preview visibility, e.g. from an
+     * integration's own config. Values are clamped by the caller; the renderer uses them as given.
+     */
+    default void setDisplayDefaults(double previewScale, boolean previewDefaultVisible) {}
+
+    /**
+     * Registers a handler for {@code /shop toggle ...}; null restores the built-in behaviour.
+     */
+    default void setToggleHandler(@Nullable ShopToggleHandler handler) {}
 }
