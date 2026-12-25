@@ -44,6 +44,14 @@ public interface CurrencyBackend {
     /** Takes money. Must fail without changing anything when the player doesn't have enough. */
     Result withdraw(UUID player, BigInteger amount, Cause cause);
 
+    /**
+     * Optionally move funds in one backend transaction. Empty means unsupported and must have
+     * no side effects. A failed result is final and must never trigger a second attempt.
+     */
+    default java.util.Optional<Result> transferAtomic(UUID from, UUID to, BigInteger amount, Cause cause) {
+        return java.util.Optional.empty();
+    }
+
     /** Adds money. */
     Result deposit(UUID player, BigInteger amount, Cause cause);
 
