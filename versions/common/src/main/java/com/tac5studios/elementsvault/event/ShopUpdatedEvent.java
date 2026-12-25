@@ -20,7 +20,8 @@ public class ShopUpdatedEvent extends Event {
         HOLOGRAM_CHANGED,
         VAULT_CHANGED,
         LINK_CHANGED,
-        OWNER_CHANGED
+        OWNER_CHANGED,
+        ADMIN_CHANGED
     }
 
     private final ShopInfo shop;

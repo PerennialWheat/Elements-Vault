@@ -17,10 +17,10 @@ import java.util.Optional;
  */
 public interface ShopRegistry {
 
-    /** Every player shop. */
+    /** Every player-run shop. */
     List<ShopInfo> playerShops();
 
-    /** Every server shop. */
+    /** Every server shop, including container-backed admin shops. */
     List<ShopInfo> serverShops();
 
     /** Every player shop and server shop. */
@@ -30,10 +30,13 @@ public interface ShopRegistry {
         return out;
     }
 
-    /** A player shop by its id. */
+    /** A player-run shop by its id. */
     Optional<ShopInfo> playerShop(String id);
 
-    /** A server shop by its id (the lower-case name used in commands). */
+    /**
+     * A server shop by its id: a plain server shop (the lower-case name used in commands) or a
+     * container-backed admin shop (its shop id).
+     */
     Optional<ShopInfo> serverShop(String id);
 
     /** The player shop or server shop linked to this block, if any. */
@@ -64,6 +67,10 @@ public interface ShopRegistry {
                 && pos.getZ() >= minZ && pos.getZ() <= maxZ;
     }
 
-    /** Live stock for a shop. Empty when the shop is gone, or for a player shop whose chunk isn't loaded. */
+    /**
+     * Live stock for a shop. Empty when the shop is gone, or for a player shop whose chunk isn't
+     * loaded. A container-backed admin shop reports unlimited stock ({@code Integer.MAX_VALUE})
+     * without reading its container.
+     */
     Optional<StockSnapshot> stock(ShopInfo shop);
 }
