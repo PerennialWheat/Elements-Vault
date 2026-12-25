@@ -17,6 +17,14 @@ import java.util.Optional;
  */
 public interface ShopRegistry {
 
+    /**
+     * Whether the last load included every shop of this source, even in unloaded chunks.
+     * Only a complete snapshot may be used to infer deletion from absence.
+     */
+    default boolean snapshotComplete(ShopSource source) {
+        return false;
+    }
+
     /** Every player-run shop. */
     List<ShopInfo> playerShops();
 
