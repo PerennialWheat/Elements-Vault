@@ -17,6 +17,19 @@ import org.jetbrains.annotations.Nullable;
  */
 public interface ShopSaleHandler {
 
+    /**
+     * Optional paid trade path. Callbacks and completions run on the server thread.
+     * Reserve exactly once before commit. A normal failure promises no committed payment.
+     * Exceptional completion after reservation is ambiguous and requires reconciliation.
+     */
+    interface Deferred {
+        java.util.concurrent.CompletionStage<Money> funds(ShopSale requested);
+        java.util.concurrent.CompletionStage<ShopSaleSettlement> settleReserved(
+                ShopSale sale, java.util.function.BooleanSupplier reserve);
+        void delivered(java.util.UUID tradeId);
+    }
+
+
     /** e.g. mymod:ledger_shops */
     ResourceLocation id();
 

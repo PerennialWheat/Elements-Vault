@@ -26,6 +26,15 @@ import java.util.UUID;
  */
 public interface CurrencyBackend {
 
+    /** Opt-in for providers that can move both postings together off-thread. No fallback after submission. */
+    interface AsyncTransfers {
+        record Receipt(Result result, com.tac5studios.elementsvault.Money recipientAfter) {}
+
+        /** Called on the server. Successful results must include both sender balances and recipientAfter. */
+        java.util.concurrent.CompletionStage<Receipt> transferAsync(UUID from, UUID to, BigInteger amount, Cause cause);
+    }
+
+
     /** e.g. elements_economy:digital, elements_economy:aiycoin */
     ResourceLocation id();
 
