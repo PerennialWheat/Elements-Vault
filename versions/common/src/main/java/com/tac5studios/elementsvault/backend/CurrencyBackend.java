@@ -26,6 +26,11 @@ import java.util.UUID;
  */
 public interface CurrencyBackend {
 
+    /** Optional authoritative read. Invoke on the server thread. Completion may run on any thread. */
+    interface AsyncBalances {
+        java.util.concurrent.CompletionStage<BigInteger> balanceAsync(UUID player);
+    }
+
     /** Opt-in for providers that can move both postings together off-thread. No fallback after submission. */
     interface AsyncTransfers {
         record Receipt(Result result, com.tac5studios.elementsvault.Money recipientAfter) {}
