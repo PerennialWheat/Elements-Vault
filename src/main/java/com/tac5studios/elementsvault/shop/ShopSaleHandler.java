@@ -40,6 +40,14 @@ public interface ShopSaleHandler {
         return null;
     }
 
+    /**
+     * Optional display-only equivalent of maxSpend. A completed null is unlimited.
+     * Empty selects maxSpend. Copy any identifiers needed before leaving the game thread.
+     */
+    default java.util.Optional<java.util.concurrent.CompletionStage<Money>> previewMaxSpend(ShopSale sale) {
+        return java.util.Optional.empty();
+    }
+
     /** Moves the money for the sale. Called before the items are handed over. */
     ShopSaleSettlement settle(ShopSale sale);
 

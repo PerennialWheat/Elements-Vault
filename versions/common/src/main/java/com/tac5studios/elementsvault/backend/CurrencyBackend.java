@@ -41,6 +41,14 @@ public interface CurrencyBackend {
     /** Balance in the smallest unit. Zero when the player has none. */
     BigInteger balance(UUID player);
 
+    /**
+     * Optional nonblocking balance for menu labels only. Empty keeps the normal balance path.
+     * The stage may complete on any thread. Never use a preview to authorize a payment.
+     */
+    default java.util.Optional<java.util.concurrent.CompletionStage<BigInteger>> previewBalance(UUID player) {
+        return java.util.Optional.empty();
+    }
+
     /** Takes money. Must fail without changing anything when the player doesn't have enough. */
     Result withdraw(UUID player, BigInteger amount, Cause cause);
 
