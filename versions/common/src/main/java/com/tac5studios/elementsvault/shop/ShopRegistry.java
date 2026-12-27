@@ -76,6 +76,14 @@ public interface ShopRegistry {
     }
 
     /**
+     * Server thread only. True only for a confirmed replacement of a bound shop container.
+     * Unloaded positions, legacy shops and providers without identity tracking return false.
+     */
+    default boolean containerReplaced(ShopInfo shop) {
+        return false;
+    }
+
+    /**
      * Live stock for a shop. Empty when the shop is gone, or for a player shop whose chunk isn't
      * loaded. A container-backed admin shop reports unlimited stock ({@code Integer.MAX_VALUE})
      * without reading its container.
