@@ -31,6 +31,14 @@ public interface CurrencyBackend {
         java.util.concurrent.CompletionStage<BigInteger> balanceAsync(UUID player);
     }
 
+    /** Optional escrow rail. A failed result guarantees no posting. An exceptional
+     * completion needs reconciliation. Never replay delivery from a duplicate key. */
+    interface AsyncEscrow {
+        record Posting(Result result, long transactionId) {}
+        java.util.concurrent.CompletionStage<Posting> escrow(UUID operation, UUID player,
+                BigInteger amount, boolean credit, Cause cause);
+    }
+
     /** Opt-in for providers that can move both postings together off-thread. No fallback after submission. */
     interface AsyncTransfers {
         record Receipt(Result result, com.tac5studios.elementsvault.Money recipientAfter) {}
