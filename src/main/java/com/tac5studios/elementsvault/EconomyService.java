@@ -1,5 +1,6 @@
 package com.tac5studios.elementsvault;
 
+import com.tac5studios.elementsvault.shop.ShopRegistry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -118,6 +119,13 @@ public interface EconomyService {
     default Result transfer(Account from, Account to, Money money, Cause cause) {
         if (from.isDefault() && to.isDefault()) return transfer(from.owner(), to.owner(), money, cause);
         return Result.fail(Result.Reason.NOT_SUPPORTED, money);
+    }
+
+    // ---------- shops ----------
+
+    /** Read only view of the shops on this server. Empty when the provider has none or the API is turned off. */
+    default Optional<ShopRegistry> shopRegistry() {
+        return Optional.empty();
     }
 
     // ---------- converting ----------
