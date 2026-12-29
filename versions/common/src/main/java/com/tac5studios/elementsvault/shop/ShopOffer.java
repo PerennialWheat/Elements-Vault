@@ -34,6 +34,11 @@ public record ShopOffer(String key, ItemStack item, @Nullable Money buyPrice, @N
         item = item == null ? ItemStack.EMPTY : item.copy();
     }
 
+    @Override
+    public ItemStack item() {
+        return item.copy();
+    }
+
     /**
      * Single-price constructor kept for source compatibility. The price is treated as the buy
      * side; use the canonical constructor or a side-specific helper for sell or two-way offers.
