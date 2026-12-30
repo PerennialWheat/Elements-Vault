@@ -39,6 +39,9 @@ public interface ShopSettings {
         @Nullable
         Boolean get(UUID player);
 
+        /** Async stores can defer showing previews until the initial lookup completes. */
+        default boolean previewPending(UUID player) { return false; }
+
         /** Persists the player's preference. */
         void set(UUID player, boolean visible);
     }
