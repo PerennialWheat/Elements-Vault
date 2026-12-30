@@ -58,12 +58,12 @@ dependencies {
 
 | Minecraft | File id |
 | --- | --- |
-| 1.21.1 | `9860520` |
-| 1.21.3 - 1.21.10 | `9878205` |
-| 1.21.11 | `9878225` |
-| 26.1.x | `9878253` |
-| 26.2.x | `9878277` |
-| 26.3.x | `9878284` |
+| 1.21.1 | `10727216` |
+| 1.21.3 - 1.21.10 | `10727254` |
+| 1.21.11 | `10727270` |
+| 26.1.x | `10727296` |
+| 26.2.x | `10727327` |
+| 26.3.x | `10727347` |
 
 Always check `EconomyAPI.isAvailable()` (or use `EconomyAPI.get()`) before calling anything, since the service only exists while a provider is running.
 
